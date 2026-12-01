@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · 序知知识工作台</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;color:#403652;background:radial-gradient(ellipse at 20% 20%,#e7daf2,transparent 65%),linear-gradient(130deg,#edf0fa,#e6f1ed);min-height:100vh;display:grid;place-items:center;padding:36px}main{display:grid;grid-template-columns:1.05fr 1fr;max-width:1080px;width:100%;min-height:630px;border:1px solid #cbbbdc;border-radius:26px;background:#faf8ff;box-shadow:inset 0 2px 0 #fff,0 7px 0 #cdbfdd,0 20px 55px #4c3b6b19;overflow:hidden}.story{background:linear-gradient(150deg,#39304f,#303a50 58%,#254b50);padding:42px;color:#f7efff;position:relative;display:flex;flex-direction:column}.brand{font-size:29px;font-weight:750;letter-spacing:4px}.brand i{font-style:normal;color:#c5a6e7;margin-right:10px}.en{font:10px 'Segoe UI',sans-serif;letter-spacing:3px;color:#b4a4c8;margin-top:9px}h1{font-size:31px;line-height:1.6;margin:39px 0 10px;letter-spacing:.6px}.story p{color:#c2cad8;line-height:1.9;margin:0}.story img{width:100%;height:280px;object-fit:contain;margin:5px auto}.features{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.features span{border:1px solid #a998bf44;border-radius:20px;padding:8px 12px;background:#ffffff09;font-size:11px;color:#d0d9e3}.form-side{padding:56px 48px 34px;display:flex;flex-direction:column;justify-content:center}.welcome{color:#9987ad;font-size:11px;letter-spacing:2px}h2{font-size:29px;margin:12px 0;color:#433251}.hint{color:#8b8298;line-height:1.8;margin-bottom:26px}.tabs{display:flex;background:#ede8f5;padding:5px;border:1px solid #ded3e8;border-radius:12px;margin-bottom:27px;gap:5px}.tabs button{flex:1;padding:9px;border:0;border-radius:8px;background:transparent;color:#93819f;cursor:pointer;font:inherit}.tabs button.active{background:#fff;color:#785696;font-weight:650;box-shadow:0 2px 0 #d2c4df}label{display:block;margin:17px 0 9px;font-size:13px;font-weight:600}.field{position:relative}input{width:100%;font:inherit;border-radius:12px;border:1px solid #d4c8e0;background:#f5f1fa;padding:13px 14px;color:#493958;outline:none;box-shadow:inset 0 2px 3px #51356606}input:focus{border-color:#a78ac1;outline:3px solid #c9b3df38;background:#fff}input[type=password],#password{padding-right:60px}.eye{position:absolute;right:9px;top:8px;border:0;background:transparent;padding:7px;color:#9b83ad;font:inherit;font-size:12px;cursor:pointer}.submit{width:100%;border:1px solid #72548f;border-radius:12px;padding:13px;margin-top:23px;background:linear-gradient(155deg,#ab90c6,#8b68aa 55%,#74518e);box-shadow:inset 0 1px 0 #dbcaee,0 3px 0 #60427a;color:white;font:inherit;font-size:15px;font-weight:650;cursor:pointer}.submit:disabled{opacity:.6;cursor:wait}.status{min-height:30px;margin-top:15px;color:#bd6474;line-height:1.7;font-size:12px}.fine{font-size:11px;color:#a499ae;line-height:1.8;margin-top:16px}footer{max-width:1080px;width:100%;display:flex;justify-content:space-between;margin-top:22px;font-size:11px;color:#9f94ad;letter-spacing:1px}[hidden]{display:none!important}@media(max-width:760px){body{padding:18px}main{grid-template-columns:1fr}.story{padding:25px}.story h1{margin:20px 0 8px;font-size:24px}.story img{height:170px}.story .features{display:none}.form-side{padding:30px}.story p{font-size:12px}footer{font-size:9px}}
+.story{isolation:isolate}.mascot-stage{height:280px;position:relative;display:grid;place-items:center;margin:8px 0 18px;touch-action:pan-y}.mascot{width:280px;height:252px;overflow:visible;position:relative;z-index:1;filter:drop-shadow(0 12px 14px #111b3040)}.bot-body{transform-origin:150px 195px;transform:translate(var(--body-x,0px),var(--body-y,0px)) rotate(var(--body-tilt,0deg));transition:transform .28s ease-out}.bot-head{transform-origin:150px 135px;transform:rotate(var(--head-tilt,0deg));transition:transform .28s ease-out}.bot-pupils{transform:translate(var(--eye-x,0px),var(--eye-y,0px));transition:transform .12s ease-out}.bot-eyes{transform-origin:150px 105px;animation:bot-blink 6.8s infinite}.bot-hand{transition:transform .38s cubic-bezier(.22,.8,.3,1)}.mascot-stage.is-secret .bot-head{transform:rotate(-5deg)}.mascot-stage.is-secret .bot-pupils{opacity:0}.mascot-stage.is-secret .bot-eyes{animation:none;transform:scaleY(.12)}.mascot-stage.is-secret .hand-left{transform:translate(23px,-84px) rotate(2deg)}.mascot-stage.is-secret .hand-right{transform:translate(-23px,-84px) rotate(-2deg)}.mascot-stage.is-secret .bot-body{transform:rotate(-3deg)}.mascot-stage.is-secret .bot-smile{opacity:.35}.mascot-orbit{position:absolute;border:1px solid #d2b8ef23;border-radius:50%;pointer-events:none}.orbit-one{width:286px;height:230px;transform:rotate(-22deg)}.orbit-two{width:224px;height:277px;transform:rotate(32deg)}.mascot-spark{position:absolute;color:#d2b6ee;opacity:.75;font-size:21px}.spark-one{left:12%;top:24%}.spark-two{right:13%;top:57%;font-size:16px;color:#b6dcd5}.mascot-caption{position:absolute;bottom:-8px;display:flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid #e5d4f525;border-radius:20px;background:#ffffff08;color:#d8d2e6;font-size:12px;letter-spacing:.4px;white-space:nowrap;z-index:2}.mascot-led{width:5px;height:5px;border-radius:50%;background:#afdfcd;box-shadow:0 0 8px #afdfcd60}.is-secret .mascot-led{background:#dfbfdc;box-shadow:0 0 8px #dfbfdc50}@keyframes bot-blink{0%,43%,47%,100%{transform:scaleY(1)}45%{transform:scaleY(.08)}}@media(max-width:760px){.mascot-stage{height:193px;margin:4px 0 15px}.mascot{width:204px;height:184px}.orbit-one{width:215px;height:164px}.orbit-two{width:164px;height:198px}.mascot-caption{bottom:-9px;font-size:11px;padding:6px 12px}.spark-one{left:24%;top:22%}.spark-two{right:23%}}@media(prefers-reduced-motion:reduce){.bot-body,.bot-head,.bot-pupils,.bot-hand{transition:none}.bot-eyes{animation:none}}
+
+.mascot-caption{display:none}.mascot-stage{margin-bottom:10px}.mascot{width:250px;height:242px}.mascot-friends{position:absolute;width:min(100%,390px);height:280px;overflow:visible;pointer-events:none;z-index:2;filter:drop-shadow(0 7px 7px #14233225)}.friend-bob{animation:friend-bob 4s ease-in-out infinite}.friend-peach{animation-duration:3.7s;animation-delay:-1.6s}.friend-star{animation:star-drift 5.2s ease-in-out infinite;animation-delay:-2s}.friend-lean{transform-box:fill-box;transform-origin:50% 85%;transform:rotate(var(--body-tilt,0deg));transition:transform .45s ease-out}.friend-eyes{transform-box:fill-box;transform-origin:center;animation:friend-blink 7.3s infinite}.friend-peach .friend-eyes{animation-delay:-3.2s}.friend-star .friend-eyes{animation-delay:-1.8s}.friend-pupils{transform:translate(var(--tiny-eye-x,0px),var(--tiny-eye-y,0px));transition:transform .15s ease-out}.friend-paw,.book-ear{transition:transform .45s cubic-bezier(.22,.85,.3,1)}.book-ear{transform-box:fill-box;transform-origin:50% 100%}.is-secret .friend-eyes{animation:none;transform:scaleY(.12)}.is-secret .friend-pupils{opacity:0}.is-secret .book-paw-left{transform:translate(14px,-25px)}.is-secret .book-paw-right{transform:translate(-14px,-25px)}.is-secret .peach-paw-left{transform:translate(15px,-23px)}.is-secret .peach-paw-right{transform:translate(-14px,-23px)}.is-secret .ear-left{transform:rotate(-18deg)}.is-secret .ear-right{transform:rotate(18deg)}.is-secret .friend-book .friend-lean{transform:rotate(-7deg)}.is-secret .friend-peach .friend-lean{transform:rotate(9deg)}.is-secret .friend-star .friend-lean{transform:rotate(-22deg) translateY(-5px)}.is-secret .friend-star .friend-eyes{opacity:.25}@keyframes friend-bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}@keyframes star-drift{0%,100%{transform:translate(0,0) rotate(-7deg)}50%{transform:translate(4px,-9px) rotate(6deg)}}@keyframes friend-blink{0%,59%,63%,100%{transform:scaleY(1)}61%{transform:scaleY(.1)}}@media(max-width:760px){.mascot-stage{height:208px;margin-bottom:10px}.mascot{width:194px;height:190px}.mascot-friends{width:290px;height:218px}.mascot-stage .spark-one,.mascot-stage .spark-two{display:none}}@media(prefers-reduced-motion:reduce){.friend-bob,.friend-star,.friend-eyes{animation:none}.friend-lean,.friend-pupils,.friend-paw,.book-ear{transition:none}}html.mascot-page-hidden .friend-bob,html.mascot-page-hidden .friend-star,html.mascot-page-hidden .friend-eyes,html.mascot-page-hidden .bot-eyes{animation-play-state:paused}
+
+.login-options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0 3px}.remember-account{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:400;color:#81738f;margin:0;cursor:pointer}.remember-account input{width:15px;height:15px;margin:0;padding:0;accent-color:#8d6aab;box-shadow:none}.autofill-hint{font-size:11px;color:#9b8ba7;line-height:1.7;margin:0 0 2px}.friend-touch{position:absolute;z-index:4;border:0;background:transparent;border-radius:35%;cursor:pointer;-webkit-tap-highlight-color:transparent}.friend-touch:focus-visible{outline:2px dashed #dbc6fa;outline-offset:4px;background:#ffffff0a}.touch-robot{width:124px;height:171px;left:50%;top:40px;transform:translateX(-50%)}.touch-book{width:82px;height:103px;left:calc(50% - 174px);top:149px}.touch-peach{width:81px;height:95px;left:calc(50% + 97px);top:142px}.touch-star{width:65px;height:67px;left:calc(50% + 98px);top:28px}.react-robot .bot-body{animation:robot-greeting .85s ease-in-out}.react-robot .hand-right{animation:robot-wave .85s ease-in-out}.react-book .friend-book{animation:book-hop .8s ease-in-out}.react-book .ear-left{transform:rotate(-15deg)}.react-book .ear-right{transform:rotate(15deg)}.react-peach .friend-peach{animation:peach-wiggle .8s ease-in-out}.react-star .friend-star{animation:star-twirl .85s ease-in-out}.friend-confetti{position:absolute;z-index:5;pointer-events:none;font-size:17px;color:#ecd4f8;animation:friend-burst .72s ease-out both;text-shadow:0 0 12px #e6c7f6;will-change:transform,opacity}@keyframes robot-greeting{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-9px) rotate(-4deg)}65%{transform:translateY(-5px) rotate(3deg)}}@keyframes robot-wave{0%,100%{transform:translate(0,0)}25%,65%{transform:translate(12px,-37px) rotate(8deg)}45%{transform:translate(1px,-28px) rotate(-3deg)}}@keyframes book-hop{0%,100%{transform:translateY(0)}25%{transform:translateY(3px) scale(1.03,.96)}50%{transform:translateY(-17px) rotate(-7deg)}75%{transform:translateY(-5px) rotate(5deg)}}@keyframes peach-wiggle{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-9deg) translateY(-5px)}40%,80%{transform:rotate(9deg) translateY(-3px)}}@keyframes star-twirl{0%{transform:rotate(0)}45%{transform:translateY(-12px) rotate(170deg) scale(1.14)}100%{transform:rotate(360deg)}}@keyframes friend-burst{0%{opacity:0;transform:translate(-50%,0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--burst-x)),var(--burst-y)) scale(1.1)}}@media(max-width:760px){.touch-robot{width:99px;height:133px;top:29px}.touch-book{width:65px;height:81px;left:calc(50% - 131px);top:109px}.touch-peach{width:65px;height:77px;left:calc(50% + 71px);top:101px}.touch-star{width:51px;height:53px;left:calc(50% + 73px);top:17px}}@media(prefers-reduced-motion:reduce){.react-robot .bot-body,.react-robot .hand-right,.react-book .friend-book,.react-peach .friend-peach,.react-star .friend-star,.friend-confetti{animation:none}.friend-touch:active{background:#ffffff12}}
+
+</style><main><section class="story"><div class="brand"><i>◈</i>序知</div><div class="en">KNOWLEDGE STUDIO</div><h1>让每一份知识，<br>有序生长。</h1><p>从一份资料，到一个知识空间。<br>整理图文、发现关联，让研究更进一步。</p><div class="mascot-stage" id="mascotStage">
+  <div class="mascot-orbit orbit-one"></div><div class="mascot-orbit orbit-two"></div>
+  <span class="mascot-spark spark-one">✦</span><span class="mascot-spark spark-two">✧</span>
+  <svg aria-hidden="true" class="mascot" id="mascot" viewBox="0 0 300 270" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="botShell" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fffaff"/><stop offset=".55" stop-color="#e2daf5"/><stop offset="1" stop-color="#b7aad8"/></linearGradient>
+      <linearGradient id="botFace" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#32324f"/><stop offset="1" stop-color="#192e3e"/></linearGradient>
+      <linearGradient id="botBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee8ff"/><stop offset="1" stop-color="#a6cfc9"/></linearGradient>
+      <radialGradient id="botGlow"><stop stop-color="#c5b4f2" stop-opacity=".35"/><stop offset="1" stop-color="#c5b4f2" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="150" cy="244" rx="77" ry="11" fill="#10202d" opacity=".38"/>
+    <circle cx="150" cy="131" r="124" fill="url(#botGlow)"/>
+    <g class="bot-body">
+      <rect x="102" y="213" width="34" height="24" rx="12" fill="url(#botShell)" stroke="#958bb3"/>
+      <rect x="164" y="213" width="34" height="24" rx="12" fill="url(#botShell)" stroke="#958bb3"/>
+      <rect x="93" y="154" width="114" height="73" rx="29" fill="url(#botBody)" stroke="#b9b1d3" stroke-width="2"/>
+      <path d="M113 167h74" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <rect x="131" y="173" width="38" height="33" rx="11" fill="#6f668e"/>
+      <path d="m150 179 10 11-10 11-10-11z" fill="#d6f1e7"/><path d="m150 183 6 7-6 7-6-7z" fill="#a5d2c7"/>
+      <g class="bot-head">
+        <path d="M150 45V28" stroke="#b7aacd" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="150" cy="23" r="8" fill="#ddccff" stroke="#f5eaff" stroke-width="3"/>
+        <rect x="54" y="86" width="21" height="43" rx="10" fill="#aa9ac9" stroke="#d6c9e8" stroke-width="2"/>
+        <rect x="225" y="86" width="21" height="43" rx="10" fill="#aa9ac9" stroke="#d6c9e8" stroke-width="2"/>
+        <rect x="65" y="46" width="170" height="119" rx="38" fill="url(#botShell)" stroke="#b7a7d2" stroke-width="2"/>
+        <path d="M86 63q64-19 128 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+        <rect x="79" y="72" width="142" height="76" rx="26" fill="url(#botFace)" stroke="#766b95" stroke-width="2"/>
+        <g class="bot-eyes">
+          <ellipse cx="116" cy="105" rx="15" ry="20" fill="#e7fff6"/><ellipse cx="184" cy="105" rx="15" ry="20" fill="#e7fff6"/>
+          <g class="bot-pupils"><ellipse cx="117" cy="107" rx="7" ry="10" fill="#383551"/><ellipse cx="185" cy="107" rx="7" ry="10" fill="#383551"/><circle cx="120" cy="102" r="3" fill="#fff"/><circle cx="188" cy="102" r="3" fill="#fff"/></g>
+        </g>
+        <ellipse cx="96" cy="127" rx="10" ry="4" fill="#e4a8cb" opacity=".5"/><ellipse cx="204" cy="127" rx="10" ry="4" fill="#e4a8cb" opacity=".5"/>
+        <path class="bot-smile" d="M140 126q10 10 20 0" fill="none" stroke="#b4e3d6" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g class="bot-hand hand-left"><rect x="76" y="169" width="25" height="37" rx="12" fill="url(#botShell)" stroke="#b3a5cd" stroke-width="2"/><path d="M83 174v7m6-9v8m6-6v7" stroke="#ac9cc6" stroke-width="2" stroke-linecap="round"/></g>
+      <g class="bot-hand hand-right"><rect x="199" y="169" width="25" height="37" rx="12" fill="url(#botShell)" stroke="#b3a5cd" stroke-width="2"/><path d="M206 174v7m6-9v8m6-6v7" stroke="#ac9cc6" stroke-width="2" stroke-linecap="round"/></g>
+    </g>
+  </svg><svg aria-hidden="true" class="mascot-friends" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="friendMint" x2=".8" y2="1"><stop stop-color="#e0fff0"/><stop offset="1" stop-color="#8dc9bf"/></linearGradient>
+  <linearGradient id="friendPeach" x2=".6" y2="1"><stop stop-color="#ffe8dc"/><stop offset="1" stop-color="#e7acd0"/></linearGradient>
+  <linearGradient id="friendGold" x2=".6" y2="1"><stop stop-color="#fff6ce"/><stop offset="1" stop-color="#efcb7c"/></linearGradient>
+ </defs>
+ <ellipse cx="66" cy="258" rx="38" ry="7" fill="#152333" opacity=".28"/>
+ <g transform="translate(22 161)"><g class="friend-book friend-bob"><g class="friend-lean">
+  <path class="book-ear ear-left" d="M22 26C5-7 27-18 36 22" fill="url(#friendMint)" stroke="#d3f7eb" stroke-width="2"/>
+  <path class="book-ear ear-right" d="M52 22C61-18 82-7 67 27" fill="url(#friendMint)" stroke="#d3f7eb" stroke-width="2"/>
+  <rect x="3" y="30" width="80" height="58" rx="14" fill="#6faaa8" stroke="#c4e7db" stroke-width="2"/>
+  <path d="M9 27Q25 21 43 30Q62 21 78 27V78Q61 73 43 82Q24 73 9 78Z" fill="url(#friendMint)" stroke="#d8f4e8" stroke-width="2"/>
+  <path d="M43 32v44" stroke="#80b7ab" stroke-width="2"/>
+  <g class="friend-eyes"><ellipse cx="28" cy="49" rx="5" ry="7" fill="#3f5961"/><ellipse cx="59" cy="49" rx="5" ry="7" fill="#3f5961"/><g class="friend-pupils"><circle cx="29" cy="47" r="2" fill="#fff"/><circle cx="60" cy="47" r="2" fill="#fff"/></g></g>
+  <ellipse cx="20" cy="60" rx="6" ry="3" fill="#df98b3" opacity=".7"/><ellipse cx="67" cy="60" rx="6" ry="3" fill="#df98b3" opacity=".7"/>
+  <path d="M36 64q7 7 14 0" fill="none" stroke="#547b78" stroke-width="2" stroke-linecap="round"/>
+  <path d="M13 91q9-9 18 0m24 0q9-9 18 0" stroke="#c9e9dc" stroke-width="8" stroke-linecap="round"/>
+  <circle class="friend-paw book-paw-left" cx="14" cy="75" r="9" fill="#d5f3e7" stroke="#8fbfb0"/>
+  <circle class="friend-paw book-paw-right" cx="73" cy="75" r="9" fill="#d5f3e7" stroke="#8fbfb0"/>
+ </g></g></g>
+ <ellipse cx="337" cy="248" rx="29" ry="6" fill="#152333" opacity=".22"/>
+ <g transform="translate(299 149)"><g class="friend-peach friend-bob"><g class="friend-lean">
+  <path d="M11 26Q-3-3 19 10L29 19Q48 9 59 21Q83 0 77 30Q91 49 76 72Q81 87 64 86H24Q6 87 11 72Q-5 48 11 26Z" fill="url(#friendPeach)" stroke="#f9dfec" stroke-width="2"/>
+  <path d="m15 18 5 9m46-3 6-8" stroke="#d49cc1" stroke-width="4" stroke-linecap="round"/>
+  <g class="friend-eyes"><ellipse cx="29" cy="43" rx="5" ry="7" fill="#684c6b"/><ellipse cx="59" cy="43" rx="5" ry="7" fill="#684c6b"/><g class="friend-pupils"><circle cx="30" cy="41" r="2" fill="#fff"/><circle cx="60" cy="41" r="2" fill="#fff"/></g></g>
+  <ellipse cx="19" cy="55" rx="7" ry="4" fill="#df8fb1" opacity=".55"/><ellipse cx="69" cy="55" rx="7" ry="4" fill="#df8fb1" opacity=".55"/>
+  <path d="m40 53 4 3 4-3m-4 3v4m-6-1q6 6 12 0" fill="none" stroke="#a27091" stroke-width="2" stroke-linecap="round"/>
+  <path d="M29 78q15 5 30-1" stroke="#fff1f1" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <ellipse class="friend-paw peach-paw-left" cx="14" cy="66" rx="10" ry="8" fill="#ffe3e4" stroke="#e0aaca"/>
+  <ellipse class="friend-paw peach-paw-right" cx="73" cy="66" rx="10" ry="8" fill="#ffe3e4" stroke="#e0aaca"/>
+ </g></g></g>
+ <g transform="translate(301 30)"><g class="friend-star friend-bob"><g class="friend-lean">
+  <path d="M28 2Q32-1 35 8L40 19 55 20Q64 21 56 28L45 38 48 53Q50 62 42 57L28 49 15 57Q7 62 9 53L12 38 1 28Q-7 21 2 20L17 19 23 6Q25 1 28 2Z" fill="url(#friendGold)" stroke="#fff2bc" stroke-width="2"/>
+  <g class="friend-eyes"><ellipse cx="20" cy="29" rx="3" ry="4" fill="#8e744f"/><ellipse cx="36" cy="29" rx="3" ry="4" fill="#8e744f"/><g class="friend-pupils"><circle cx="21" cy="28" r="1.3" fill="white"/><circle cx="37" cy="28" r="1.3" fill="white"/></g></g>
+  <path d="M24 38q4 4 8 0" fill="none" stroke="#ab8455" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="12" cy="36" r="3" fill="#e8ac9e" opacity=".7"/><circle cx="44" cy="36" r="3" fill="#e8ac9e" opacity=".7"/>
+ </g></g></g>
+ <path d="m35 116 3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#c5b2e3" opacity=".6"/>
+ <circle cx="370" cy="133" r="3" fill="#c1e3d7" opacity=".65"/>
+</svg>
+<button type="button" class="friend-touch touch-robot" data-friend="robot" aria-label="和小知击掌" title="和小知击掌"></button><button type="button" class="friend-touch touch-book" data-friend="book" aria-label="摸摸小书的耳朵" title="摸摸小书的耳朵"></button><button type="button" class="friend-touch touch-peach" data-friend="peach" aria-label="和小团子打招呼" title="和小团子打招呼"></button><button type="button" class="friend-touch touch-star" data-friend="star" aria-label="让小星星转个圈" title="让小星星转个圈"></button>
+</div>
+<div class="features"><span>多模态文档解析</span><span>知识库管理</span><span>引用问答</span></div></section><section class="form-side"><div class="welcome">YOUR KNOWLEDGE WORKSPACE</div><h2 id="title">欢迎回来</h2><div class="hint" id="hint">登录序知，继续整理和探索你的知识。</div><div class="tabs"><button type="button" id="loginTab" class="active">登录</button><button type="button" id="registerTab">注册账号</button></div><form id="form" method="post" action="/api/auth/login" autocomplete="on"><div style="display:flex;align-items:center;gap:16px;margin:12px 0 20px"><label for="avatarFile" style="cursor:pointer;margin:0;position:relative"><span id="avatarPreview" style="display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:linear-gradient(145deg,#ece5fa,#e0f0e9);box-shadow:0 3px 0 #c8bdd7,0 6px 14px #33224416;overflow:hidden;color:#72558f;font-size:24px">知</span></label><div><label for="avatarFile" style="cursor:pointer;color:#72558f;margin:0 0 5px">选择头像（可选）</label><small style="color:#92869d">登录后保存，不选则保留原头像</small><button type="button" id="clearAvatar" hidden style="display:block;border:0;background:none;color:#92869d;padding:4px 0">取消本次选择</button></div><input id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp" hidden></div><label for="username">账号</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="40" required placeholder="输入你的账号"><label for="password">密码</label><div class="field"><input id="password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="128" required placeholder="输入密码，至少8位"><button class="eye" type="button" id="eye">显示</button></div><div id="confirmGroup" hidden><label for="confirm">确认密码</label><input id="confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="再次输入密码"></div><div class="login-options"><label class="remember-account"><input id="rememberAccount" type="checkbox" checked>记住账号</label></div><p class="autofill-hint">密码可由浏览器保存并自动填充。</p><button id="submit" class="submit" type="submit">登录工作台 →</button><div class="status" id="status" role="status" aria-live="polite"></div></form><div class="fine">账号用于访问工作台，知识库与资料在公司空间内共享。<br>请勿使用与其他重要账户相同的密码。</div></section></main><footer><span>序知 · KNOWLEDGE STUDIO</span><span> · </span></footer><script>
+let selectedAvatar=null;let avatarReading=false;let mode='login';const el=id=>document.getElementById(id);function switchMode(next){mode=next;el('loginTab').classList.toggle('active',next==='login');el('registerTab').classList.toggle('active',next==='register');el('title').textContent=next==='login'?'欢迎回来':'开启知识之旅';el('hint').textContent=next==='login'?'登录序知，继续整理和探索你的知识。':'创建账号，进入公司共享知识空间。';el('confirmGroup').hidden=next!=='register';el('confirm').required=next==='register';el('password').autocomplete=next==='register'?'new-password':'current-password';el('submit').textContent=next==='login'?'登录工作台 →':'创建账号并进入 →';el('status').textContent='';}el('loginTab').onclick=()=>switchMode('login');el('registerTab').onclick=()=>switchMode('register');el('eye').onclick=()=>{const show=el('password').type==='password';el('password').type=show?'text':'password';el('eye').textContent=show?'隐藏':'显示';};el('form').onsubmit=async e=>{e.preventDefault();if(avatarReading){el('status').textContent='头像正在处理，请稍候';return;}if(mode==='register'&&el('password').value!==el('confirm').value){el('status').textContent='两次输入的密码不一致';return;}el('submit').disabled=true;el('status').style.color='#8b739e';el('status').textContent=mode==='register'?'正在创建账号…':'正在验证账号…';try{const r=await fetch('/api/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:el('username').value.trim(),password:el('password').value,avatar:selectedAvatar})});const j=await r.json();if(!r.ok)throw Error(j.error||'操作未完成');location.replace('/');}catch(err){el('status').style.color='#bd6474';el('status').textContent=err.message||'连接暂时中断，请稍后重试';}finally{el('submit').disabled=false;}};
+el('avatarFile').onchange=async()=>{const file=el('avatarFile').files[0];if(!file)return;if(file.size>10*1024*1024){el('status').textContent='请选择10 MB以内的图片';return;}avatarReading=true;const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const ctx=canvas.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,256,256);selectedAvatar=canvas.toDataURL('image/png');if(selectedAvatar.length>240000)throw Error('图片过于复杂，请换一张图片');el('avatarPreview').innerHTML='';const preview=new Image();preview.src=selectedAvatar;preview.style.cssText='width:100%;height:100%;object-fit:cover';el('avatarPreview').appendChild(preview);el('clearAvatar').hidden=false;el('status').textContent='';}catch(e){selectedAvatar=null;el('status').textContent='图片读取失败，请换一张图片';}finally{URL.revokeObjectURL(url);avatarReading=false;}};el('clearAvatar').onclick=()=>{selectedAvatar=null;el('avatarFile').value='';el('avatarPreview').textContent='知';el('clearAvatar').hidden=true;};
+// A small, event-driven SVG companion. It never reads or stores field contents.
+(()=>{
+ const stage=document.getElementById('mascotStage');
+ const password=document.getElementById('password'), confirm=document.getElementById('confirm'), eye=document.getElementById('eye');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0, point=null;
+ const reset=()=>{['--body-x','--body-y','--body-tilt','--head-tilt','--eye-x','--eye-y','--tiny-eye-x','--tiny-eye-y'].forEach(p=>stage.style.removeProperty(p));};
+ function privacy(){
+  const focused=document.activeElement;
+  const secret=focused===password||focused===confirm||focused===eye||password.type==='text';
+  stage.classList.toggle('is-secret',secret);
+  if(secret)reset();
+ }
+ function look(){
+  frame=0;
+  if(!point||stage.classList.contains('is-secret')||reduced.matches)return;
+  const r=stage.getBoundingClientRect(), clamp=n=>Math.max(-1,Math.min(1,n));
+  const x=clamp((point.x-r.left-r.width/2)/Math.max(r.width,250)), y=clamp((point.y-r.top-r.height/2)/Math.max(r.height,220));
+  stage.style.setProperty('--tiny-eye-x',`${x*2}px`);stage.style.setProperty('--tiny-eye-y',`${y*1.5}px`);
+  stage.style.setProperty('--eye-x',`${x*6}px`);stage.style.setProperty('--eye-y',`${y*5}px`);
+  stage.style.setProperty('--body-x',`${x*5}px`);stage.style.setProperty('--body-y',`${y*2}px`);
+  stage.style.setProperty('--body-tilt',`${x*3}deg`);stage.style.setProperty('--head-tilt',`${x*6}deg`);
+ }
+ document.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;point={x:e.clientX,y:e.clientY};if(!frame)frame=requestAnimationFrame(look);},{passive:true});
+ document.documentElement.addEventListener('pointerleave',reset);
+ window.addEventListener('blur',reset);
+ document.addEventListener('focusin',privacy);document.addEventListener('focusout',()=>queueMicrotask(privacy));
+ eye.addEventListener('click',privacy);document.getElementById('loginTab').addEventListener('click',privacy);document.getElementById('registerTab').addEventListener('click',privacy);
+ document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('mascot-page-hidden',document.hidden);if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;reset();}});
+ reduced.addEventListener('change',reset);privacy();
+})();
+
+
+// Persist only the account name; the browser password manager owns passwords.
+(()=>{
+ const form=el('form'), user=el('username'), remember=el('rememberAccount');
+ const key='xuzhi.remembered-account.v1';
+ try{const saved=localStorage.getItem(key);if(saved&&!user.value)user.value=saved;}catch{}
+ function rememberAccount(){try{if(remember.checked&&user.value.trim())localStorage.setItem(key,user.value.trim());else localStorage.removeItem(key);}catch{}}
+ user.addEventListener('change',rememberAccount);remember.addEventListener('change',rememberAccount);
+ form.addEventListener('submit',rememberAccount);
+ const updateAction=()=>{form.action='/api/auth/'+mode;};
+ el('loginTab').addEventListener('click',updateAction);el('registerTab').addEventListener('click',updateAction);
+ // Existing sessions remain valid across browser restarts; no extra sign-in is needed.
+ fetch('/api/auth/me',{credentials:'same-origin',cache:'no-store'}).then(r=>{if(r.ok)location.replace('/');}).catch(()=>{});
+})();
+
+(()=>{
+ const stage=el('mascotStage'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let cleanup;
+ const reactions=['robot','book','peach','star'];
+ stage.querySelectorAll('.friend-touch').forEach(button=>button.addEventListener('click',()=>{
+  if(stage.classList.contains('is-secret'))return;
+  const friend=button.dataset.friend;if(!reactions.includes(friend))return;
+  clearTimeout(cleanup);reactions.forEach(name=>stage.classList.remove('react-'+name));
+  // Restart only the clicked character's short animation.
+  void button.offsetWidth;stage.classList.add('react-'+friend);
+  stage.querySelectorAll('.friend-confetti').forEach(node=>node.remove());
+  if(!reduced.matches){
+   const box=button.getBoundingClientRect(), area=stage.getBoundingClientRect();
+   for(let i=0;i<5;i++){
+    const spark=document.createElement('span');spark.className='friend-confetti';spark.textContent=['✦','♡','✧','✦','·'][i];spark.setAttribute('aria-hidden','true');
+    spark.style.left=(box.left-area.left+box.width/2)+'px';spark.style.top=(box.top-area.top+box.height*.4)+'px';spark.style.setProperty('--burst-x',((i-2)*23)+'px');spark.style.setProperty('--burst-y',(-35-Math.abs(i-2)*9)+'px');spark.style.animationDelay=(i*25)+'ms';stage.appendChild(spark);
+   }
+  }
+  cleanup=setTimeout(()=>{reactions.forEach(name=>stage.classList.remove('react-'+name));stage.querySelectorAll('.friend-confetti').forEach(node=>node.remove());},1000);
+ }));
+})();
+
+</script></html>

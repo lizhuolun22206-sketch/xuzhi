@@ -1,0 +1,11 @@
+.git
+**/__pycache__
+**/*.sqlite*
+**/*.log
+.env
+**/data
+**/answers
+**/role-tasks
+**/library-knowledge
+**/*.pdf
+**/*.mp4

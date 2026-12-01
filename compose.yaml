@@ -1,0 +1,32 @@
+services:
+  xuzhi:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      QA_LLM_HOST: http://ollama:11434/v1
+      GRAPH_LLM_HOST: http://ollama:11434/v1
+      EMBEDDING_HOST: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen3:8b}
+      VISION_MODEL: ${VISION_MODEL:-qwen2.5vl:7b}
+      XUZHI_ALLOW_CLOUD_PARSING: "0"
+    volumes:
+      - workspace:/opt/xuzhi/xu-zhi-upload
+    depends_on: [ollama]
+  graph:
+    build: .
+    command: ["python", "/opt/xuzhi/xu-zhi-upload/graph_daemon.py"]
+    environment:
+      GRAPH_LLM_HOST: http://ollama:11434/v1
+      EMBEDDING_HOST: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen3:8b}
+    volumes:
+      - workspace:/opt/xuzhi/xu-zhi-upload
+    depends_on: [xuzhi, ollama]
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - models:/root/.ollama
+volumes:
+  workspace:
+  models:

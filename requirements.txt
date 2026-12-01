@@ -1,0 +1,8 @@
+python-dotenv
+pypdf
+Pillow
+openpyxl
+python-docx
+python-pptx
+pypdfium2
+numpy
