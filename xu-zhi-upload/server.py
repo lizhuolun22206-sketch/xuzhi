@@ -104,11 +104,22 @@ class Handler(SimpleHTTPRequestHandler):
         if role_workflows.handle(self):return
         if notifications.handle(self):return
         if dataset_import.handle(self):return
-        asset_name=urlsplit(self.path).path.removeprefix('/assets/')
-        if urlsplit(self.path).path.startswith('/assets/') and asset_name in ('ai-robot-v1.png','knowledge-books-v1.png','data-chip-v1.png'):
-            asset=ROOT/'assets'/asset_name
-            if asset.exists():
-                data=asset.read_bytes();self.send_response(200);self.send_header('Content-Type','image/png');self.send_header('Cache-Control','public,max-age=604800');self.send_header('Content-Length',str(len(data)));self.end_headers();self.wfile.write(data);return
+        asset_path = urlsplit(self.path).path
+        content_type = auth.PUBLIC_ASSETS.get(asset_path)
+        if content_type:
+            asset = ROOT / 'assets' / Path(asset_path).name
+            if not asset.is_file():
+                self.send_error(404)
+                return
+            data = asset.read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type', content_type)
+            self.send_header('X-Content-Type-Options', 'nosniff')
+            self.send_header('Cache-Control', 'public, max-age=86400')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+            return
         if features.handle_get(self):return
         if urlsplit(self.path).path == '/api/history':
             records=[]

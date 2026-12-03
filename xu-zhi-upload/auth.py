@@ -8,6 +8,15 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parent
 DB=ROOT/'accounts.sqlite3'
 LOCK=threading.RLock();ATTEMPTS={}
+PUBLIC_ASSETS = {
+ '/assets/ai-robot-v1.png': 'image/png',
+ '/assets/knowledge-books-v1.png': 'image/png',
+ '/assets/data-chip-v1.png': 'image/png',
+ '/assets/locale-en.js': 'text/javascript; charset=utf-8',
+ '/assets/locale.js': 'text/javascript; charset=utf-8',
+ '/assets/workspace.js': 'text/javascript; charset=utf-8',
+ '/assets/workspace.css': 'text/css; charset=utf-8',
+}
 
 @contextmanager
 def db():
@@ -58,7 +67,7 @@ def gate(h):
   if origin and urlsplit(origin).netloc!=h.headers.get('Host'):reply(h,{'error':'请求来源不匹配，请重新打开页面'},403);return True
  if path=='/login' and h.command=='GET':
   data=(ROOT/'login.html').read_bytes();h.send_response(200);h.send_header('Content-Type','text/html; charset=utf-8');h.send_header('Cache-Control','no-store');h.send_header('Content-Length',str(len(data)));h.end_headers();h.wfile.write(data);return True
- if path in ('/assets/ai-robot-v1.png','/assets/knowledge-books-v1.png','/assets/data-chip-v1.png') and h.command=='GET':return False
+ if path in PUBLIC_ASSETS and h.command=='GET':return False
  if path in ('/api/auth/login','/api/auth/register') and h.command=='POST':
   key=h.client_address[0];now=time.time()
   with LOCK:
